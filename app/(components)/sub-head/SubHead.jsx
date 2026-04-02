@@ -6,6 +6,8 @@ import { UserIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import React from 'react'
+import { DropdownMenuDemo } from '../dropdown-menu/DropdownMenuDemo'
+import { SelectDemo } from '../select/SelectDemo'
 
 const socialIcons = [
     { id: 1, icon: FacebookLogoIcon },
@@ -19,7 +21,7 @@ export default function SubHead() {
 
     return (
         <section className='bg-[#4a6d97] p-3 hidden md:block'>
-            <div className='container mx-auto'>
+            <div className='container mx-auto lg:px-10'>
                 <div className='flex items-center justify-between'>
                     <div className='flex items-center gap-5'>
                         {socialIcons.map((icon) => {
@@ -34,10 +36,7 @@ export default function SubHead() {
                     </div>
                     <div className='flex items-center gap-5'>
                         <div>
-                            <select className='bg-transparent border-none outline-none text-white hover:text-accent transition-colors duration-300 cursor-pointer'>
-                                <option value="en" className='text-black'>English</option>
-                                <option value="ar" className='text-black'>Arabic</option>
-                            </select>
+                            <SelectDemo />
                         </div>
                         <div className='flex items-center justify-center'>
                             {isSignedIn ? <UserButton /> : <div className='flex items-center gap-2 hover:text-accent transition-colors duration-300 text-white'>
